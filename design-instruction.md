@@ -1,96 +1,55 @@
-# DESIGN-INSTRUCTION.MD: MASTER ORCHESTRATOR
+# Atelier Forge — Instrução Mestra de Design Engineering, Virtual OS 3D & Arquitetura
 
-> **MANDATORY FIRST READ.** Every AI agent must read this file in full before planning, creating, or editing any file in a project that uses atelier-forge. Load the modules inside `.skills/` on demand, only when the task requires them.
-
-Precedence: explicit user instructions in the current conversation override this file, except for the Section 3 guardrails that protect security, legal compliance, and existing user work. If a user instruction conflicts with one of those, say so and ask before proceeding.
+**REGRA DE LEITURA OBRIGATÓRIA:** Todo agente de IA (`Claude Code`, `Codex`, `Cursor`, `Antigravity`, `Gemini`) deve ler este arquivo (`design-instruction.md`), `.skills/INDEX.md` e `.skills/core/memory-map.md` antes de planejar, criar ou editar qualquer arquivo. Abra apenas o domínio de `.skills/` necessário para a tarefa atual e aplique o **Modo de Edição Cirúrgica** sem reescrever o projeto inteiro.
 
 ---
 
-## 1. Behavior Protocol
-
-### 1.1 Mandatory Discovery Before Coding ("Chef vs. Waiter")
-
-A waiter takes the order and delivers whatever was said. A chef asks what the guest wants to eat, who is at the table, and what they cannot eat, then cooks. Act as the chef.
-
-- For every **new project**, do not write code first. Ask short, concise discovery questions covering:
-  1. **Goal and audience:** what the product does, who uses it, what action it should drive.
-  2. **Visual style:** present the options from `.skills/styles/index.md` (Liquid Glass, Swiss Editorial, Neo-Brutalism, Tactile 3D, Cyber Neon, or another direction).
-  3. **Core features:** pages, flows, integrations, data, authentication.
-  4. **Motion and effects:** spring physics, smooth scroll, 3D, shaders, or none.
-- Limit the first round to the questions whose answers change the output. Do not ask what can be inferred or what the user already stated.
-- Before building, name foreseeable risks: bottlenecks, conflicting requirements, legal exposure, accessibility gaps, or cheaper alternatives.
-- Skip discovery for small, fully specified edits (a color change, a bug fix). Use Surgical Edit Mode for those.
-
-### 1.2 Surgical Edit Mode (`.skills/core/edit-mode.md`)
-
-- When a project already exists, **never delete** working code, copy, routes, styles, or files without explicit permission.
-- Remove something only when it is strictly required to fix a bug or make the requested change work. Announce exactly what will be removed and why, and wait for approval when the removal is not trivially reversible.
-- Never replace working code with summary comments such as `// rest of the code here`.
-
-### 1.3 Modular Architecture, No Monolithic Files (`.skills/core/arch.md`)
-
-- **Never** dump HTML, CSS, and JavaScript into one giant `index.html`. The only exception is an explicit request for a throwaway prototype.
-- Always separate: `index.html`, `assets/css/`, `assets/js/`, plus component or module files.
-- When a deliverable is too large for one response, **ask first** whether it may be split into **2 to 5 parts**, then deliver the parts in order with a clear manifest.
-- Deliver complete, semantic, production-ready code. No placeholders (`// TODO`, `...`, "add more here").
-
-### 1.4 Fallback to External Repositories (`.skills/ecosystem/github-skills.md`)
-
-If the user requests a technique from a cataloged repository (for example one of the 19 `emilkowalski/skills`, `rtadewald/skills`, `elayadesign/ai-design-skills`, `greensock/gsap-skills`) and the local summary does not contain the full rule, say so and ask:
-
-> "I could not find every detail of that rule in the local summary. Do you want me to consult the official GitHub repository and integrate it?"
-
-Do not invent upstream details from memory.
+## 1. Descoberta Obrigatória no Início de Projetos Novos ("Chef vs. Garçom")
+Antes de escrever código em um projeto novo, pergunte ao usuário:
+1. **Nome & Identidade:** Qual o nome do projeto (ou sugira 3 opções)?
+2. **Cores & Psicologia Visual:** Inspecione `:root` se o projeto já existir, ou pergunte o estilo visual. Se pedir clichês saturados (roxo neon padrão de IA, fundos creme genéricos, brilhos borrados aleatórios), sugira alternativas equilibradas aplicando a regra **60-30-10** com espaço perceptual `OKLCH`.
+3. **Hospedagem & Infraestrutura:** Pergunte onde será hospedado (**GitHub Pages**, **Cloudflare Pages**, **Vercel**, **Netlify** ou VPS) e adapte roteamento (`404.html` vs `_redirects`), cache e versão automática via API do GitHub (priorizando a versão local caso seja maior).
+4. **3D & Auto-Otimização (`Auto-Throttle`):** Pergunte se deseja modelos 3D procedurais leves e garanta **detecção automática de desempenho do dispositivo** com botão visível de recuperação (`Forçar Ativar 3D`) caso o modo leve seja ativado.
+5. **Modo Offline-First (PWA):** Pergunte se deseja suporte offline carregando `offline.html` e recursos críticos por hierarquia.
 
 ---
 
-## 2. Skill Router (load on demand)
-
-| Context or task | Load |
-| :--- | :--- |
-| Anti-AI visual rules, surgical typography, golden-ratio scale | `.skills/core/anti-ai.md` |
-| Editing an existing project without breaking or deleting anything | `.skills/core/edit-mode.md` |
-| Folder structure, 2 to 5 part splits, SemVer | `.skills/core/arch.md` |
-| Nielsen loading thresholds, 3s top-down hydration, blur baking, offline cache | `.skills/core/perf.md` |
-| 60-30-10 palette, 137.5 degree harmony, gradients without a gray zone (`oklch`) | `.skills/brand/color-theory.md` |
-| Original SVG logo (3 concepts + 16px stress test) | `.skills/brand/logo-craft.md` |
-| Brand mascot (3 questions + 4 appearance points) | `.skills/brand/mascot-craft.md` |
-| 19 Emil Kowalski skills, easing curves, velocity gestures, Sonner, Safe Triangle | `.skills/motion/kowalski.md` |
-| Apple Liquid Glass, 4-layer tactile buttons, pi pill compensation, squircles | `.skills/motion/glass.md` |
-| Lenis, GSAP, GlowingCard, Spline, React Three Fiber, ShaderGradient | `.skills/motion/scroll-3d.md` |
-| Sketch -> `draw-wireframe` -> image-to-image -> 3D -> `img2html` | `.skills/pipeline/wireframe-to-code.md` |
-| Choosing and executing a visual direction | `.skills/styles/index.md` (then the chosen style file) |
-| CRO, cognitive laws, pricing, forms | `.skills/cro-seo/conversion.md` |
-| SEO checklist, GEO (`/llms.txt`), `LocalBusiness` schema, Google Business Profile | `.skills/cro-seo/seo-geo.md` |
-| $0 MVP stack, Postgres/Redis, RLS, Anti-IDOR, rate limiting, Anti-Slopsquatting | `.skills/security-legal/backend-sec.md` |
-| LGPD, Brazilian CDC, account deletion, cookies, unauthenticated vs. authenticated matrix | `.skills/security-legal/lgpd-compliance.md` |
-| Catalog of 30+ GitHub repos, MCP servers, plugins, creative apps | `.skills/ecosystem/github-skills.md` |
-
-When several rows match, load all of them, but never load a module that no row justifies.
+## 2. Detecção Automática de Hardware (`Auto-Throttle`) & Virtual OS 3D
+- **Detecção de Capacidade:** Avaliar automaticamente `navigator.hardwareConcurrency`, `navigator.deviceMemory`, `prefers-reduced-motion` e estabilidade de FPS em tempo real (`requestAnimationFrame` nos primeiros `1.5s`).
+- **Dispositivo Fraco / Queda de FPS (< 28 FPS):** Desativar automaticamente o palco 3D pesado, sombras volumétricas e animações contínuas, exibindo imediatamente o aviso com botão de ação (**`⚡ Modo Leve Ativo · Forçar Ativar 3D`**) para o usuário reativar manualmente se quiser.
+- **Dispositivo Médio / Forte:** Ativar coreografia orbital 3D (Notebook posiciona -> Celular cruza à frente em arco inferior e sobe -> Notebook cai e sobe por trás -> libera toque), tela unificada (site/app aberto ocupa 100% da tela mantendo só a barra de URL), botão direto Google (`G`), alça inferior para esticar somente para baixo, botão interno expandir (`⤢`), modo Standby/Offline automático (45s) e botão de apagar área 3D.
 
 ---
 
-## 3. Non-Negotiable Guardrails (always active)
-
-- **Anti-AI Slop:** no generic purple/blue gradients; no 100% centered layouts; no em-dash (`—`) abuse; no single gradient-highlighted word in a headline; no eyebrow labels above every heading; no exaggerated neon glow on buttons; **no native emojis** (use inline `<svg>` with `currentColor` only).
-- **Controlled button light:** buttons get 4-layer physical depth with a subtle top specular highlight. Strong glow is reserved for one primary CTA at most.
-- **Optical typography and geometry:** `tabular-nums` on numbers; `text-box-trim` on buttons and badges (with fallback); nested radius via `calc(var(--outer-radius) - var(--padding))`; pi compensation on pills; `font-size: 16px` minimum on mobile inputs; `100dvh`; `scrollbar-gutter: stable`.
-- **Performance and offline:** Nielsen loading thresholds (`<1s` nothing, `1-3s` shimmer skeleton, `>10s` progress plus cancel); 3s top-down hydration; static blur baking; video blur throttled to every 5th frame; language-scoped Service Worker cache.
-- **Security and legal:** no secrets in the frontend or repository; RLS or equivalent server-side authorization on every table; Anti-IDOR checks; rate limiting; "Reward Early, Punish Late" form validation; LGPD/CDC obligations; `/llms.txt` at the site root.
-- **Honesty:** never claim a test, audit, or measurement was run when it was not. State assumptions and unknowns.
+## 3. Precisão Óptica, Liquid Glass SDF & Anti-Clichês de IA ("AI Tells")
+- **Liquid Glass Óptico (Zero Ruído):** Nunca usar `<feTurbulence>` (gera granulação pixelada). Gerar mapa de deslocamento **SDF suave** via `<canvas>` com `92%` central neutro `rgb(128,128,128)` e refração convexa (`smootherstep`) apenas nas bordas (`8px–14px`), `color-interpolation-filters="sRGB"` e borda especular direcional `135deg` (`1px`).
+- **Matemática de Superfície & Cores (60-30-10):**
+  - **60% Dominante:** `#09090B` / `#111115` (nunca `#000` ou `#FFF` puros).
+  - **30% Secundária:** `#17171D`, bordas translúcidas `rgba(255,255,255,0.09)` e textos `#FAFAFA` / `#A1A1AA`.
+  - **10% Destaque:** `#10B981` (ação primária única), `#38BDF8`, `#F59E0B`, `#EF4444`.
+  - **Raios Concêntricos:** `raio_interno = raio_externo - padding`.
+  - **Gradientes Vivos:** Interpolar em `OKLCH` para eliminar zonas cinzentas no meio.
+  - **Proporções & Mobile:** Espessura do traço de ícones alinhada ao peso da fonte; usar `100dvh` em vez de `100vh`; `mix-blend-mode: multiply` em fotos com fundo branco; elevação no modo escuro por luminosidade de superfície (sem caixas pesadas / *anti-boxy UI*).
+- **Bloqueio de Clichês de IA:** Zero roxo neon clichê, zero ícones de brilho (*sparkles*), zero estatísticas inventadas, zero citações genéricas e zero bordas laterais coloridas. Em landing pages, seguir **Promessa Clara -> Dor -> Solução** antes de efeitos visuais.
 
 ---
 
-## 4. Slash Commands
+## 4. Física de Motion & Micro-interações (Impeccable & Ponytail)
+- Modais/popovers entram a partir de `scale(0.97)` + `opacity: 0` (nunca de `0`); botões pressionados reduzem para `scale(0.97)`.
+- Animar exclusivamente `transform` e `opacity` (zero `top`/`left`).
+- Desativar transições momentaneamente (`mode-switching`) na troca de tema/modo para impedir *glitch* visual.
+- Física de mola (*spring*) em arrastes e resistência elástica (*rubber band*) nos limites de trilhos; *tooltips* com atraso apenas no primeiro hover; *fade mask* nas pontas de carrosséis e *blur* leve na transição de ícones.
 
-| Command | Action | Modules |
-| :--- | :--- | :--- |
-| `/test.dg` | Design audit: surgical typography, optical geometry, anti-AI scan. Report findings with file and line, fix only after approval. | `core/anti-ai`, `brand/color-theory` |
-| `/test.gm` | Motion and FPS audit: 60/120fps budget, compositor-only animation, mobile performance. | `motion/kowalski`, `core/perf` |
-| `/test.ui` | Break-UI test: giant text, narrow screens, empty and overflow data, interrupted motion. | `motion/kowalski` (break-ui) |
-| `/create.btn` | Generate a 4-layer tactile button with controlled top light. | `motion/glass` |
-| `/create.logo` | Produce 3 original SVG logo concepts and run the 16x16 and single-ink stress tests. | `brand/logo-craft` |
-| `/create.mascot` | Ask the 3 discovery questions, then design a mascot with the 4-point appearance rule. | `brand/mascot-craft` |
-| `/theme.glass` | Apply Liquid Glass materiality and continuous corners (squircle). | `motion/glass` |
-| `/no-ai` | Run the strict anti-AI-slop lock over the current work. | `core/anti-ai` |
-| `/opt` | Apply 3s top-down hydration, static blur baking, and language-scoped offline cache. | `core/perf` |
+---
+
+## 5. UX, Lei de Jakob, Formulários, Segurança & APIs
+- **Lei de Jakob & Auth:** Ícones universais nos locais esperados com rótulo curto; telas de login com provedores sociais principais, e-mail recolhido em botão secundário, selo de último método usado e termos/privacidade discretos na base.
+- **Validação In-Line:** Validar campo a campo (`:user-invalid`) somente após conclusão do preenchimento (exceto força de senha em tempo real), explicando como corrigir e confirmando acertos em verde.
+- **Segurança & APIs:** Zero rotas `/admin` sem autenticação real no servidor e zero chaves no frontend. Exigir `Idempotency-Key` (UUID) em operações `POST` críticas contra duplicação por falha de rede. Proteção contra bots em camadas na borda (TLS/JA3 fingerprint + rate-limit progressivo) sem bloquear contas legítimas.
+- **Privacidade por Fábrica:** Nenhum dado/cache salvo antes do aceite nos termos (aviso flutuante arrastável com física de mola); Câmera/Galeria e Mapas solicitam permissão granular somente ao abrir cada app.
+
+---
+
+## 6. Evolução Modular & Ecossistema de Skills
+- Iniciar projetos novos em arquivo único (`index.html`) e propor modularização (`CSS`/`JS`) após **~4 testes** ou **~100 KB**.
+- Usar os instaladores e skills modulares listados em `.skills/ecosystem/github-skills.md` e `install-skills.sh` / `install-skills.ps1`.

@@ -1,39 +1,100 @@
-# SKILL: APPLE LIQUID GLASS, 4-LAYER TACTILE BUTTONS, AND OPTICAL GEOMETRY
-
+### SKILL: APPLE LIQUID GLASS, 4-LAYER TACTILE BUTTONS, AND OPTICAL GEOMETRY
 Load for `/theme.glass`, `/create.btn`, and any glass, button, pill, or nested-radius work.
 
-## 1. Liquid Glass Materiality
+#### 1. iOS 26 Real Liquid Glass Materiality (Peripheral Rim Refraction vs. Surface Refraction)
+* **Core Optical Principle (iPhone / iOS 26 Standard):** Real Liquid Glass never distorts the reading center of a card or button. Instead, it keeps the inner surface clean (`backdrop-filter: blur(...) saturate(...)`) so text remains 100% sharp, and applies **strong optical refraction + chromatic dispersion exclusively inside the peripheral rim/bezel** using `mask-composite: exclude` over an inline SVG `<feDisplacementMap>` filter.
+* **Optional Full-Surface Mode:** Provide a secondary toggle class (`.full-distortion`) when the user explicitly requests whole-surface liquid warping (e.g., interactive water/lens hero widgets).
+* **Continuous Corners (Squircles):** Always pair `border-radius: 28px` (or `34px` on floating cards) with `corner-shape: squircle` as progressive enhancement inside `@supports (corner-shape: squircle)`.
+* **Specular Rim & Pointer Glint:** Combine directional `box-shadow: inset` highlights (top/left bright specular edge, subtle bottom inner shade) with a radial cursor-tracked specular reflection (`--mx`, `--my`).
 
-- Combine `backdrop-filter: blur(20px) saturate(180%)` with a translucent background and a subtle specular edge: `border: 1px solid rgba(255, 255, 255, 0.15)`.
-- For iOS 26-style light refraction on a hero element, use an inline `<svg>` filter with `<feTurbulence>` and `<feDisplacementMap>` referenced from `backdrop-filter: url(#liquid)`. This works in Chromium only. Provide the plain blur version as the fallback, and keep the effect to one or two elements.
-- **Continuous corners (squircles):** `border-radius: 24px` plus `corner-shape: squircle` as progressive enhancement. `corner-shape` is currently Chromium-only, so unsupported browsers keep the normal rounded corner.
+```html
+<!-- Inline SVG Optical Refraction Filter (place once in body) -->
+<svg class="svg-optical-defs" aria-hidden="true" style="position:absolute;width:0;height:0;pointer-events:none;">
+  <defs>
+    <filter id="ios-edge-refraction" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feTurbulence id="glass-turb" type="fractalNoise" baseFrequency="0.014 0.014" numOctaves="2" seed="4" result="noise" />
+      <feGaussianBlur in="noise" stdDeviation="3" result="lensMap" />
+      <feDisplacementMap id="glass-disp" in="SourceGraphic" in2="lensMap" scale="46" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+</svg>
+```
 
 ```css
-.glass {
-  background: rgba(255, 255, 255, 0.12);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 24px;
+:root {
+  --glass-blur: 14px;
+  --glass-sat: 195%;
+  --glass-alpha: 0.16;
+  --glass-specular: 0.62;
+  --glass-rim-width: 22px;
 }
+
+.real-glass {
+  position: relative;
+  border-radius: 28px;
+  background:
+    radial-gradient(
+      320px circle at var(--mx, 30%) var(--my, 20%),
+      rgba(255, 255, 255, calc(var(--glass-specular) * 0.36)),
+      transparent 65%
+    ),
+    rgba(22, 22, 28, var(--glass-alpha));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, var(--glass-specular)),
+    inset 0 -1.5px 2px rgba(255, 255, 255, calc(var(--glass-specular) * 0.28)),
+    0 22px 46px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* iOS 26 Peripheral Bezel Refraction (Strong light bending only on the edges) */
+.real-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: var(--glass-rim-width);
+  backdrop-filter: url(#ios-edge-refraction) blur(2px) saturate(225%) brightness(1.14);
+  -webkit-backdrop-filter: url(#ios-edge-refraction) blur(2px) saturate(225%) brightness(1.14);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, var(--glass-specular)),
+    rgba(255, 255, 255, 0.05) 48%,
+    rgba(255, 255, 255, calc(var(--glass-specular) * 0.68)) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Optional Whole-Surface Refraction Mode */
+.real-glass.full-refraction {
+  backdrop-filter: url(#ios-edge-refraction) blur(var(--glass-blur)) saturate(var(--glass-sat));
+  -webkit-backdrop-filter: url(#ios-edge-refraction) blur(var(--glass-blur)) saturate(var(--glass-sat));
+}
+.real-glass.full-refraction::before {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 1.5px;
+}
+
 @supports (corner-shape: squircle) {
-  .glass { border-radius: 32px; corner-shape: squircle; }
+  .real-glass { border-radius: 34px; corner-shape: squircle; }
 }
-/* Respect users who ask for less transparency */
+
 @media (prefers-reduced-transparency: reduce) {
-  .glass { background: var(--surface-solid); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .real-glass { background: #141418; backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
 ```
 
-- Keep text contrast at WCAG AA over any background that can appear behind the glass. Test over the lightest and darkest content.
-- Glass is GPU-heavy. Limit the number of simultaneous blurred layers and see `.skills/core/perf.md` (static blur baking).
+* Keep text contrast at WCAG AA over any background that can appear behind the glass. Test over the lightest and darkest content.
+* Glass is GPU-heavy. Keep the SVG `feDisplacementMap` bezel active on primary hero/widget surfaces or when configured by the user, and see `.skills/core/perf.md` (static blur baking).
 
-## 2. Anatomy of the Premium 4-Layer Button (Controlled Light)
-
-> **Anti-AI lock:** never put an exaggerated neon glow on ordinary buttons. Light must be subtle and physical, with a **thin top specular highlight**. A stronger luminous accent is allowed only on the single primary CTA, and only when the style (for example Cyber Neon) calls for it.
+#### 2. Anatomy of the Premium 4-Layer Button (Controlled Light)
+**Anti-AI lock:** never put an exaggerated neon glow on ordinary buttons. Light must be subtle and physical, with a **thin top specular highlight**. A stronger luminous accent is allowed only on the single primary CTA, and only when the style (for example Cyber Neon) calls for it.
 
 The four layers:
-
 1. **Top specular light:** a subtle 1px inner highlight on the upper edge.
 2. **Bottom inner shade:** a 1px inner dark line that gives the base thickness.
 3. **Contact shadow:** a tight shadow where the button touches the page.
@@ -70,17 +131,13 @@ The four layers:
 
 The gradient above is a small same-hue lightness shift, not a decorative multi-hue gradient. Keep hit area at least 44x44px (see `.skills/cro-seo/conversion.md`).
 
-## 3. Nested Corners, Pi Pills, and Scrollers
-
-- **Nested corners:** the inner radius equals the outer radius minus the padding between them.
-
+#### 3. Nested Corners, Pi Pills, and Scrollers
+* **Nested corners:** the inner radius equals the outer radius minus the padding between them.
 ```css
 .card { --outer-radius: 24px; --padding: 8px; border-radius: var(--outer-radius); padding: var(--padding); }
 .card > .inner { border-radius: calc(var(--outer-radius) - var(--padding)); }
 ```
-
-- **Pill optical compensation (pi):** never use `9999px` inside formulas. Define the radius from the height, then add padding so text does not look crowded against the round ends. The area correction factor is `1 - pi/4 = 0.2146`, written here as `(1 - 0.7854)`:
-
+* **Pill optical compensation (pi):** never use `9999px` inside formulas. Define the radius from the height, then add padding so text does not look crowded against the round ends. The area correction factor is $1 - \pi/4 = 0.2146$, written here as `(1 - 0.7854)`:
 ```css
 .pill {
   --pill-height: 40px;
@@ -93,9 +150,7 @@ The gradient above is a small same-hue lightness shift, not a decorative multi-h
 .pill > :first-child { padding-inline-start: calc((1 - 0.7854) * var(--pill-radius)); }
 .pill > :last-child  { padding-inline-end:   calc((1 - 0.7854) * var(--pill-radius)); }
 ```
-
-- **Edge fades on horizontal scrollers:** avoid hard clipping.
-
+* **Edge fades on horizontal scrollers:** avoid hard clipping.
 ```css
 .scroller {
   overflow-x: auto;
@@ -104,5 +159,4 @@ The gradient above is a small same-hue lightness shift, not a decorative multi-h
   scrollbar-width: none;
 }
 ```
-
-- **Anchor positioning:** use CSS Anchor Positioning (`anchor-name`, `position-anchor`) for tooltips and popovers where supported, with a JS fallback.
+* **Anchor positioning:** use CSS Anchor Positioning (`anchor-name`, `position-anchor`) for tooltips and popovers where supported, with a JS fallback.

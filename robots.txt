@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://luis0s1.github.io/atelier-forge/sitemap.xml

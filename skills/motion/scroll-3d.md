@@ -111,3 +111,20 @@ Performance and accessibility rules for any WebGL element:
 - Provide a non-WebGL fallback (poster or CSS gradient) for unsupported devices, low-power mode, and reduced motion.
 - Never place essential content or navigation inside a canvas.
 - Keep 3D payloads small (compressed textures, Draco or Meshopt for geometry) and see `.skills/core/perf.md`.
+### SKILL: SCROLL-LINKED CHOREOGRAPHY, 3D TRANSITIONS & MOTION PREFERENCE DISCOVERY
+Load whenever implementing scroll-driven animations, sticky stages, 3D device transitions, or horizontal project rails.
+
+#### 1. Mandatory Discovery Question: Motion & Battery-Saver Policy
+Whenever a user asks for custom scroll animations or 3D scroll choreography, **always ask before or alongside setup**:
+> *"Deseja incluir nas configurações/topo do site um botão para o usuário ativar/desativar as animações de rolagem ou obedecer automaticamente ao modo de economia de bateria / redução de movimento do celular (`prefers-reduced-motion`)?"*
+
+* **If YES (User Control + System Sync):** Provide a toggle (`active` | `system` | `off`) saved in `localStorage` that toggles a `body.reduce-motion` class, disabling `position: sticky` tracks cleanly when set to `off` or when `prefers-reduced-motion: reduce` is active in `system` mode.
+* **If NO (Always Active):** Do NOT wrap sticky scroll layouts in unconditional `@media (prefers-reduced-motion: reduce)` overrides that freeze animations on phones in battery-saver mode.
+
+#### 2. Technical Architecture (Zero-Lag Mobile & Desktop)
+* **Sticky Anchor Rule:** Always set `overflow-x: clip` on `body` (never `overflow-x: hidden`). Keep tall sticky scroll zones (`height: 220vh`) as full-width sections (never trapped inside short grid rows).
+* **On-Demand Scroll Tick:** Drive `transform` and `opacity` inside a `requestAnimationFrame` throttle triggered by `scroll`, `touchmove`, and `resize` events (no infinite idle frame loops).
+* **Choreography Patterns:**
+  1. *3D Device Handoff:* Rotate 3D Laptop (`rotateX`/`rotateY`) while rising and launching a 3D Smartphone upward on scroll progress $p \in [0, 1]$.
+  2. *Slow-Motion Card Reveal:* Ease scroll curve to `0.30x` in the middle of a sticky zone while staggering 3 linked cards into view.
+  3. *Opposite Horizontal Rails:* Translate top rail by `-easedP * maxShift` and bottom rail by `-(1 - easedP) * maxShift`.

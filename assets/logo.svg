@@ -1,6 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" id="logo-solis" aria-label="SOLIS Official Logo">
-  <rect x="12" y="12" width="104" height="104" rx="28" fill="#090B10" stroke="#E8DFD1" stroke-width="3"/>
-  <rect x="20" y="20" width="88" height="88" rx="21" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.2"/>
-  <path d="M80 42.5H54.5C47.5 42.5 43 46.8 43 52.8C43 58.8 47.5 62.6 54.5 62.6H73.5C80.5 62.6 85 66.8 85 73.2C85 79.6 80.5 84.5 73.5 84.5H46.5" stroke="#F5F6F8" stroke-width="7.5" stroke-linecap="round"/>
-  <circle cx="91" cy="37" r="4.5" fill="#34D399"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="af-top-grad" x1="20" y1="16" x2="108" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F2EB" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#DDD6C8" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="af-blue-grad" x1="18" y1="62" x2="110" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="af-green-grad" x1="18" y1="84" x2="110" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Guia geométrica tracejada sutil para acabamento de engenharia -->
+  <path d="M64 14L114 42L64 70L14 42Z" stroke="#E5DFD3" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+  <!-- Camada 3 (Base Esmeralda) -->
+  <path d="M21 86L64 110L107 86" stroke="url(#af-green-grad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Camada 2 (Intermediária Azul Técnico) -->
+  <path d="M21 64L64 88L107 64" stroke="url(#af-blue-grad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Camada 1 (Losango Superior Translúcido / Sem Fundo Sólido) -->
+  <path d="M64 18L107 42L64 66L21 42Z" fill="#F5F2EB" fill-opacity="0.08" stroke="url(#af-top-grad)" stroke-width="8.5" stroke-linejoin="round"/>
+
+  <!-- Linha tracejada interna de precisão (eixo axial) -->
+  <line x1="64" y1="26" x2="64" y2="104" stroke="#FAFAFA" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="2.5 3.5" stroke-linecap="round"/>
+
+  <!-- Nós articulados nas vértices -->
+  <circle cx="64" cy="66" r="5" fill="#38BDF8"/>
+  <circle cx="64" cy="88" r="5" fill="#10B981"/>
 </svg>

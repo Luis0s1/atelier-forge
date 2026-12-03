@@ -1,9 +1,5 @@
-# MANDATORY FIRST READ
-
-Before executing any design, frontend, backend, or code-editing task in this repository:
-
-1. Read `design-instruction.md` (repository root) in full. It is the Master Orchestrator.
-2. Follow its protocols without exception: **Discovery Before Coding**, **Surgical Edit Mode**, and **Modular Architecture**.
-3. Load modules from `.skills/` on demand, using the routing table in `design-instruction.md`. Do not load every module by default.
-
-If `design-instruction.md` cannot be read, stop and tell the user before doing any work.
+# CLAUDE.md — Claude Code Entrypoint
+Leia `design-instruction.md` e `.skills/INDEX.md` antes de agir.
+- Use `.skills/core/memory-map.md` para localizar arquivos-alvo sem ler o repositório inteiro.
+- Nunca use roxo clichê de IA, fundos creme genéricos, sparkles ou `<feTurbulence>`.
+- Aplique `scale(0.97)` nas entradas, animações compostas (`transform`/`opacity`), auto-otimização 3D (`Auto-Throttle`) e privacidade desativada por fábrica.

@@ -1,4 +1,4 @@
-[wireframe-to-code.md](https://github.com/user-attachments/files/35558076/wireframe-to-code.md)[Uploading wireframe-to-cod# SKILL: WIREFRAME -> IMAGE-TO-IMAGE -> 3D -> CODE PIPELINE
+# SKILL: WIREFRAME -> IMAGE-TO-IMAGE -> 3D -> CODE PIPELINE
 
 Load when the user wants a visual exploration workflow, starts from a sketch or reference, or asks to convert a design image into code. Based on `github.com/rtadewald/skills` (`draw-wireframe` and `img2html`). If the user asks for details of those upstream skills that are not summarized here, ask before consulting the repository.
 
@@ -30,4 +30,3 @@ Load when the user wants a visual exploration workflow, starts from a sketch or 
 - Rebuild icons as inline SVG with `currentColor`. No emojis.
 - Match the image closely, then deliberately note any deviation (for example a font that is not available) and the substitute used.
 - Check at 320px, 768px, and 1280px, and run `/no-ai` and `/test.dg` before delivery.
-e.md…]()

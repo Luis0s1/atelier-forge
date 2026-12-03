@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier Forge — Design Engineering, Virtual OS 3D &amp; Arquitetura Modular</title>
+  <meta name="description" content="Sistema modular de Design Engineering, Virtual OS 3D interativo com frente e verso, Web App Studio com exportação ZIP e ecossistema @luis0s1." />
+  <meta name="theme-color" content="#09090B" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://luis0s1.github.io/atelier-forge/" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Atelier Forge — Design Engineering & Virtual OS 3D" />
+  <meta property="og:description" content="Arquitetura modular em partes, Virtual OS 3D interativo e auditoria local de SEO + Design." />
+  <meta property="og:url" content="https://luis0s1.github.io/atelier-forge/" />
+  <link rel="stylesheet" href="assets/css/minimal-core.css" />
+  <link rel="stylesheet" href="assets/css/virtual-os.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#home" class="brand" aria-label="Atelier Forge Home">
+        <svg class="brand-fallback-svg" width="24" height="24" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+          <path d="M21 86L64 110L107 86" stroke="#10B981" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M21 64L64 88L107 64" stroke="#38BDF8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M64 18L107 42L64 66L21 42Z" fill="#F5F2EB" fill-opacity="0.08" stroke="#E5DFD3" stroke-width="9.5" stroke-linejoin="round"/>
+          <line x1="64" y1="26" x2="64" y2="104" stroke="#FAFAFA" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="3 4"/>
+          <circle cx="64" cy="66" r="5.5" fill="#38BDF8"/>
+          <circle cx="64" cy="88" r="5.5" fill="#10B981"/>
+        </svg>
+        <span>atelier-forge</span>
+        <span class="ver-badge" id="gh-ver-badge">v1.0</span>
+      </a>
+      <nav class="top-actions" aria-label="Navegação e Controles">
+        <a href="#projects" class="btn btn-secondary btn-sm">Projetos</a>
+        <a href="#explorer" class="btn btn-secondary btn-sm">Arquivos</a>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-open-seo-auditor">Auditor SEO</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-stage-power" title="Ativar ou apagar a área 3D">Palco 3D: Ativo</button>
+        <div class="os-menu-wrap">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-global-gear" aria-expanded="false" aria-controls="global-config-popover">⚙ Configurações</button>
+          <div class="config-popover" id="global-config-popover" hidden>
+            <div class="cfg-row">
+              <span>Modo 3D Volumétrico</span>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-3d-mode-toggle">3D: Ativo</button>
+            </div>
+            <div class="cfg-row">
+              <span>Modo Economia (Animação)</span>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-anim-toggle">Ligadas</button>
+            </div>
+            <div class="cfg-row">
+              <span>Telas dos Dispositivos</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-devices-screen-power">Desligar Tela</button>
+            </div>
+            <div class="cfg-row">
+              <span>Área Celular &amp; Notebook</span>
+              <button type="button" class="btn btn-danger btn-sm" id="btn-cfg-disable-stage">Apagar Área</button>
+            </div>
+            <div class="cfg-row">
+              <span>Idioma do Sistema</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-lang">PT</button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="container hero">
+      <span class="pill" data-i18n="heroBadge">DESIGN ENGINEERING · VIRTUAL OS 3D · @LUIS0S1</span>
+      <h1 data-i18n="heroTitle">Arquitetura modular leve com Virtual OS 3D e auditoria local.</h1>
+      <p class="lead" data-i18n="heroLead">Regra 60-30-10 sem excesso visual, skills separadas por contexto, privacidade desativada por fábrica e dispositivos 3D interativos com estúdio de criação de web apps.</p>
+      <div class="hero-cta">
+        <a href="#stage-3d" class="btn btn-primary" data-i18n="ctaStage">Explorar Notebook &amp; Celular 3D</a>
+        <a href="#projects" class="btn btn-secondary" data-i18n="ctaProjects">Ver Projetos (@luis0s1)</a>
+      </div>
+    </section>
+
+    <div class="expanded-dock-bar" id="expanded-dock-bar" hidden>
+      <div class="expanded-dock-info">
+        <strong id="expanded-dock-title">💻 Modo Tela Cheia</strong>
+      </div>
+      <div class="expanded-dock-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="dock-switch-device">Alternar PC / Celular</button>
+        <button type="button" class="btn btn-danger btn-sm" id="dock-exit-expand">✕ Fechar Tela Cheia</button>
+      </div>
+    </div>
+
+    <div class="expanded-outside-backdrop" id="expanded-outside-backdrop" hidden></div>
+
+    <section class="scroll-choreography" id="stage-3d" aria-label="Showcase Virtual OS 3D">
+      <div class="sticky-stage">
+        <div class="container stage-shell">
+          <div class="stage-topbar">
+            <div>
+              <span class="mono-label" id="stage-phase-label">FASE 1/4 · NOTEBOOK ENTRA &amp; CELULAR PASSA À FRENTE</span>
+              <h2 class="stage-title">Notebook 3D &amp; Celular 3D Volumétricos</h2>
+            </div>
+            <div class="stage-expand-btns">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-stage-3d-inline" title="Alternar entre 3D completo e modo leve">Modo 3D: Ativo</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-replay-orbit" title="Rever entrada orbital">↻ Rever Entrada</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-flip-devices">Virar 360°</button>
+              <button type="button" class="btn btn-danger btn-sm" id="btn-disable-stage-inline" title="Apagar área 3D">✕ Desativar</button>
+            </div>
+          </div>
+
+          <div class="hw-optimize-bar" id="hw-optimize-bar" hidden>
+            <span id="hw-optimize-msg">⚡ Modo Leve ativado automaticamente para manter fluidez neste dispositivo.</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-force-enable-3d">Ativar 3D Completo</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-dismiss-hw-bar">OK</button>
+            </div>
+          </div>
+
+          <div class="devices-arena" id="devices-arena">
+            <svg class="arena-dashed-guides" viewBox="0 0 800 360" fill="none" preserveAspectRatio="none" aria-hidden="true">
+              <ellipse cx="400" cy="185" rx="330" ry="135" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="6 6"/>
+              <path d="M120 265 Q 400 345 680 265" stroke="#10B981" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="5 5"/>
+            </svg>
+
+            <div class="laptop-3d-wrap" id="laptop-3d-wrap">
+              <div class="laptop-3d-rig" id="laptop-3d-body">
+                <div class="laptop-lid-3d">
+                  <div class="laptop-front-face">
+                    <div class="os-window-bar">
+                      <button type="button" class="os-nav-btn os-close-x" id="pc-win-close" title="Fechar App / Sair da Tela Cheia">✕</button>
+                      <button type="button" class="os-nav-btn" id="pc-home-btn" title="Tela Inicial PC">⌂</button>
+                      <input type="text" class="os-url-input" id="pc-url-input" placeholder="Pesquisar no Google ou URL..." aria-label="URL Notebook 3D" />
+                      <button type="button" class="os-nav-btn" id="pc-go-btn">Ir</button>
+                      <button type="button" class="os-nav-btn" id="btn-expand-laptop" title="Expandir / Restaurar PC">⤢</button>
+                      <div class="os-menu-wrap">
+                        <button type="button" class="os-nav-btn" id="pc-dots-btn" title="Opções do Navegador">⋮</button>
+                        <div class="os-dropdown" id="pc-dots-menu" hidden>
+                          <button type="button" data-pc-zoom="0.65">Zoom PC: 65%</button>
+                          <button type="button" data-pc-zoom="0.85">Zoom PC: 85%</button>
+                          <button type="button" data-pc-zoom="1">Zoom PC: 100% (Padrão)</button>
+                          <button type="button" data-pc-zoom="1.2">Zoom PC: 120%</button>
+                          <button type="button" id="pc-menu-add">+ Adicionar Site / Criar App</button>
+                          <button type="button" id="pc-menu-wall">Trocar Papel de Parede</button>
+                          <button type="button" id="pc-menu-offline">Alternar Offline / Standby</button>
+                          <button type="button" id="pc-menu-home">Tela Inicial</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="os-screen-area" id="pc-screen-area">
+                      <div class="os-desktop-home" id="pc-desktop-home">
+                        <div class="os-app-grid" id="pc-app-grid"></div>
+                        <div class="os-taskbar">
+                          <button type="button" class="win-start-btn" id="pc-win-start" title="Tela Inicial">⊞</button>
+                          <span class="os-clock" id="pc-clock">Atelier OS · Online</span>
+                        </div>
+                      </div>
+
+                      <div class="os-app-view" id="pc-app-view" hidden></div>
+
+                      <div class="os-standby-screen" id="pc-standby-screen" hidden>
+                        <span class="standby-dot"></span>
+                        <strong>MODO OFFLINE / STANDBY</strong>
+                        <small>Sem atividade recente · Clique ou toque para acordar</small>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="laptop-back-face" aria-hidden="true">
+                    <div class="back-emblem">
+                      <svg width="44" height="44" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+                        <path d="M21 86L64 110L107 86" stroke="#10B981" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M21 64L64 88L107 64" stroke="#38BDF8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M64 18L107 42L64 66L21 42Z" fill="#F5F2EB" fill-opacity="0.08" stroke="#E5DFD3" stroke-width="9.5" stroke-linejoin="round"/>
+                        <line x1="64" y1="26" x2="64" y2="104" stroke="#FAFAFA" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="3 4"/>
+                        <circle cx="64" cy="66" r="5.5" fill="#38BDF8"/>
+                        <circle cx="64" cy="88" r="5.5" fill="#10B981"/>
+                      </svg>
+                      <span>ATELIER FORGE</span>
+                      <small>ALUMINUM UNIBODY 3D</small>
+                    </div>
+                  </div>
+                  <div class="laptop-lid-thickness" aria-hidden="true"></div>
+                </div>
+
+                <div class="laptop-base-3d">
+                  <div class="mini-keys" id="pc-mini-keys">
+                    <button type="button" data-open-site="https://luis0s1.github.io/playhub/">🎮 PlayHub</button>
+                    <button type="button" data-open-site="https://luis0s1.github.io/xadra-chess-web/">♟️ Xadra</button>
+                    <button type="button" data-open-site="https://luis0s1.github.io/pulsechat/">💬 PulseChat</button>
+                    <button type="button" data-open-site="https://www.google.com/webhp?igu=1">🔍 Google</button>
+                    <button type="button" data-key="BACK">⌫</button>
+                    <button type="button" data-key="ENTER">↵</button>
+                  </div>
+                  <div class="laptop-trackpad-3d" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="resize-down-handle" id="pc-resize-handle" title="Arraste para baixo para ajustar a altura do Notebook (com limite seguro)">
+                <span></span>
+              </div>
+            </div>
+
+            <div class="phone-3d-wrap" id="phone-3d-wrap">
+              <div class="phone-3d-rig" id="phone-3d-card">
+                <div class="phone-side-left" aria-hidden="true"></div>
+                <div class="phone-side-right" aria-hidden="true"></div>
+
+                <div class="phone-face phone-front-face">
+                  <div class="phone-chrome-bar">
+                    <button type="button" class="os-nav-btn os-close-x" id="mob-win-close" title="Fechar App / Sair da Tela Cheia">✕</button>
+                    <button type="button" class="os-nav-btn" id="mob-home-btn" title="Tela Inicial">⌂</button>
+                    <input type="text" class="os-url-input" id="mob-url-input" placeholder="Google ou URL..." aria-label="URL Celular 3D" />
+                    <button type="button" class="os-nav-btn" id="mob-go-btn">Ir</button>
+                    <button type="button" class="os-nav-btn" id="btn-expand-phone" title="Expandir / Restaurar Celular">⤢</button>
+                    <div class="os-menu-wrap">
+                      <button type="button" class="os-nav-btn" id="mob-dots-btn" title="Menu">⋮</button>
+                      <div class="os-dropdown" id="mob-dots-menu" hidden>
+                        <button type="button" data-mob-zoom="0.7">Zoom Celular: 70%</button>
+                        <button type="button" data-mob-zoom="0.85">Zoom Celular: 85%</button>
+                        <button type="button" data-mob-zoom="1">Zoom Celular: 100% (Padrão)</button>
+                        <button type="button" data-mob-zoom="1.15">Zoom Celular: 115%</button>
+                        <button type="button" id="mob-menu-add">+ Adicionar Site / Criar App</button>
+                        <button type="button" id="mob-scroll-top">Subir ao Topo ↑</button>
+                        <button type="button" id="mob-menu-wall">Trocar Fundo</button>
+                        <button type="button" id="mob-menu-offline">Offline / Standby</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="phone-screen-area" id="mob-screen-area">
+                    <div class="phone-home-grid" id="mob-home-grid"></div>
+
+                    <div class="os-app-view" id="mob-app-view" hidden></div>
+
+                    <div class="os-standby-screen" id="mob-standby-screen" hidden>
+                      <span class="standby-dot"></span>
+                      <strong>OFFLINE · STANDBY</strong>
+                      <small>Toque para acordar</small>
+                    </div>
+                  </div>
+
+                  <div class="phone-bottom-nav">
+                    <button type="button" id="mob-nav-back" title="Voltar">◁</button>
+                    <button type="button" id="mob-nav-center" title="Tela Inicial">◯</button>
+                    <button type="button" id="mob-nav-up" title="Subir">△</button>
+                  </div>
+                </div>
+
+                <div class="phone-face phone-back-face" aria-hidden="true">
+                  <div class="phone-cam-module">
+                    <span class="cam-lens"></span>
+                    <span class="cam-lens"></span>
+                    <span class="cam-flash"></span>
+                  </div>
+                  <div class="phone-back-logo">
+                    <svg width="32" height="32" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+                      <path d="M21 86L64 110L107 86" stroke="#10B981" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M21 64L64 88L107 64" stroke="#38BDF8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M64 18L107 42L64 66L21 42Z" fill="#F5F2EB" fill-opacity="0.08" stroke="#E5DFD3" stroke-width="9.5" stroke-linejoin="round"/>
+                      <line x1="64" y1="26" x2="64" y2="104" stroke="#FAFAFA" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="3 4"/>
+                      <circle cx="64" cy="66" r="5.5" fill="#38BDF8"/>
+                      <circle cx="64" cy="88" r="5.5" fill="#10B981"/>
+                    </svg>
+                    <span>Atelier Forge</span>
+                  </div>
+                </div>
+              </div>
+              <div class="resize-down-handle" id="mob-resize-handle" title="Arraste para baixo para ajustar a altura do Celular (com limite seguro)">
+                <span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container projects-section" id="projects">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="projectsTitle">Projetos &amp; Aplicações (@luis0s1)</h2>
+          <p data-i18n="projectsSub">Trilhos duplos com movimento lateral na rolagem (ou grade 2x2 fixa quando animações estão desligadas).</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-all-projects-top">Ver Todos os Projetos (@luis0s1)</button>
+      </div>
+
+      <div class="projects-track track-left" id="projects-rail-top"></div>
+      <div class="projects-track track-right" id="projects-rail-bottom"></div>
+    </section>
+
+    <section class="container explorer-section" id="explorer">
+      <div class="section-head">
+        <div>
+          <h2>Explorador de Skills &amp; Arquitetura</h2>
+          <p>Clique em qualquer arquivo do repositório para ler seu conteúdo completo localmente, sem dependências externas.</p>
+        </div>
+      </div>
+      <div class="card explorer-layout">
+        <div class="explorer-tree" id="repo-folder-tree"></div>
+        <pre class="explorer-viewer" id="repo-file-viewer"></pre>
+      </div>
+    </section>
+
+    <section class="container how-section">
+      <div class="section-head">
+        <div>
+          <h2>Arquitetura em Partes (Contexto Sob Demanda)</h2>
+          <p>Cada módulo abaixo é carregado somente quando o pedido exige, economizando tokens e mantendo precisão visual.</p>
+        </div>
+      </div>
+      <div class="skills-grid">
+        <article class="card">
+          <span class="tag-emerald">CORE · 60-30-10</span>
+          <h3>Identidade &amp; Anti-Slop</h3>
+          <p>60% Preto Obsidian (#09090B), 30% Carbono Fosco (#111115) e 10% Esmeralda/Azul. Zero roxo genérico ou brilho difuso excessivo.</p>
+        </article>
+        <article class="card">
+          <span class="tag-blue">STUDIO · ZIP &amp; APPS</span>
+          <h3>Criador de Web Apps &amp; Sites</h3>
+          <p>Adicione sites ou programe aplicativos completos com Manifesto, HTML, CSS, JS e SVG na tela inicial, com exportação e importação em ZIP.</p>
+        </article>
+        <article class="card">
+          <span class="tag-emerald">PRIVACIDADE · HARDWARE</span>
+          <h3>Desligamento Automático</h3>
+          <p>Câmera e microfone encerram imediatamente ao fechar o app. Localização por IP, aproximada (~1 km) ou exata sob demanda.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container credits-section" id="credits">
+      <div class="card closing-card">
+        <div class="section-head" style="margin-bottom:4px;">
+          <div>
+            <h2>Créditos, Criadores &amp; Skills Integradas</h2>
+            <p>Idealizado e arquitetado por <strong>Luis (@luis0s1)</strong> — Design Engineering, Virtual OS 3D, Regra 60-30-10 e Privacidade Desativada por Fábrica (Licença MIT).</p>
+          </div>
+        </div>
+
+        <div class="credits-grid">
+          <div class="credit-item">
+            <strong>Luis (@luis0s1) · Autor &amp; Ecossistema</strong>
+            <span>Atelier Forge, PlayHub, Xadra Chess Web e PulseChat.</span>
+            <a href="https://github.com/Luis0s1" target="_blank" rel="noopener noreferrer">github.com/Luis0s1 ↗</a>
+          </div>
+          <div class="credit-item">
+            <strong>Emil Kowalski · Motion &amp; UI Craft</strong>
+            <span>Física de micro-interações, desaceleração natural e gestos (<code>emilkowalski/skills</code>).</span>
+            <a href="https://github.com/emilkowalski/skills" target="_blank" rel="noopener noreferrer">emilkowalski/skills ↗</a>
+          </div>
+          <div class="credit-item">
+            <strong>Matt Pocock &amp; Cloudflare · Arquitetura &amp; Segurança</strong>
+            <span>Boas práticas TypeScript, idempotência e auditoria de borda (<code>mattpocock/skills</code>, <code>cloudflare/security-audit-skill</code>).</span>
+            <a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener noreferrer">mattpocock/skills ↗</a>
+          </div>
+          <div class="credit-item">
+            <strong>Impeccable, Ponytail &amp; Rauno Freiberg</strong>
+            <span>Geometria óptica, raios concêntricos, anti-AI slop e Liquid Glass SDF sem ruído.</span>
+            <a href="https://ui.land" target="_blank" rel="noopener noreferrer">ui.land &amp; Design Systems ↗</a>
+          </div>
+          <div class="credit-item">
+            <strong>Context7, 21st.dev, Graphify &amp; Repomix</strong>
+            <span>Indexação de repositórios, documentação viva e componentes (<code>upstash/context7</code>, <code>21st-dev/magic-mcp</code>).</span>
+            <a href="https://github.com/upstash/context7" target="_blank" rel="noopener noreferrer">upstash/context7 ↗</a>
+          </div>
+          <div class="credit-item">
+            <strong>GSAP, Motion.dev, Anime.js, Lenis &amp; Three.js</strong>
+            <span>Motores de animação web, rolagem fluida e cenas 3D interativas.</span>
+            <a href="https://github.com/greensock/gsap-skills" target="_blank" rel="noopener noreferrer">greensock/gsap-skills ↗</a>
+          </div>
+        </div>
+
+        <div class="closing-actions">
+          <button type="button" class="btn btn-primary" id="btn-all-projects-bottom">Ver Todos os Projetos (@luis0s1)</button>
+          <button type="button" class="btn btn-secondary" id="btn-open-seo-footer">Abrir Auditor Local SEO + Design</button>
+          <button type="button" class="btn btn-secondary" id="btn-open-terms-footer">Termos de Uso &amp; Privacidade</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span>Atelier Forge · Criado por Luis (@luis0s1) · MIT</span>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#stage-3d">Virtual OS 3D</a>
+      <a href="#projects">Projects</a>
+      <a href="#explorer">Files</a>
+      <a href="#credits">Credits</a>
+      <a href="404.html">404</a>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modal-app-context" role="dialog" aria-modal="true" hidden>
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-head">
+        <strong id="ctx-app-title">Opções do Aplicativo</strong>
+        <button type="button" class="btn btn-secondary btn-sm" id="close-app-context">✕</button>
+      </div>
+      <div style="display:grid;gap:8px;">
+        <button type="button" class="btn btn-primary btn-sm" id="ctx-btn-open">▶ Abrir Aplicativo</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="ctx-btn-edit">✏️ Editar App / Código / Ícone</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="ctx-btn-export">📦 Exportar App (.zip)</button>
+        <button type="button" class="btn btn-danger btn-sm" id="ctx-btn-delete">🗑️ Mover para Lixeira / Ocultar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-double-confirm" role="dialog" aria-modal="true" hidden>
+    <div class="modal-box" style="max-width:410px;">
+      <div class="modal-head">
+        <strong id="confirm-modal-title">Confirmar Exclusão</strong>
+        <button type="button" class="btn btn-secondary btn-sm" id="close-double-confirm">✕</button>
+      </div>
+      <p id="confirm-modal-msg" style="font-size:13px;color:var(--muted);">Tem certeza que deseja excluir este item?</p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-confirm-cancel">Cancelar</button>
+        <button type="button" class="btn btn-danger btn-sm" id="btn-confirm-proceed">Excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-app-studio" role="dialog" aria-modal="true" hidden>
+    <div class="modal-box modal-wide studio-modal-box">
+      <div class="modal-head">
+        <strong id="studio-modal-title">➕ Adicionar Site ou Criar Aplicativo Web</strong>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn btn-secondary btn-sm" id="studio-btn-import">📥 Importar (.json / .zip)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="studio-btn-export-zip">📤 Exportar ZIP</button>
+          <button type="button" class="btn btn-danger btn-sm" id="close-app-studio" title="Fechar Estúdio">✕</button>
+        </div>
+      </div>
+
+      <div class="studio-tabs">
+        <button type="button" class="btn btn-primary btn-sm" id="tab-studio-site">🌐 Adicionar Site (URL)</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="tab-studio-code">🛠️ Programar App (Manifesto &amp; Arquivos)</button>
+      </div>
+
+      <div id="studio-pane-site" class="studio-pane">
+        <div class="studio-form-row">
+          <label>Nome do Atalho
+            <input type="text" id="site-app-name" class="studio-input" placeholder="Ex: Meu Site / Poki / YouTube" />
+          </label>
+          <label>Ícone (Emoji ou SVG)
+            <input type="text" id="site-app-icon" class="studio-input" value="🌐" placeholder="🌐 ou <svg...>" />
+          </label>
+        </div>
+        <label>Endereço URL do Site
+          <input type="url" id="site-app-url" class="studio-input" placeholder="https://exemplo.com" />
+        </label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-save-site-app">✅ Salvar na Tela Inicial</button>
+        </div>
+      </div>
+
+      <div id="studio-pane-code" class="studio-pane" hidden>
+        <div class="studio-form-row">
+          <label>Nome do App (Manifesto)
+            <input type="text" id="code-app-name" class="studio-input" placeholder="Ex: Calculadora Pro" />
+          </label>
+          <label>Ícone (Emoji ou SVG)
+            <input type="text" id="code-app-icon" class="studio-input" value="⚡" placeholder="⚡ ou cole código <svg>" />
+          </label>
+          <div style="display:flex;align-items:flex-end;gap:6px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-export-svg-icon">⬇ Exportar SVG</button>
+          </div>
+        </div>
+
+        <div class="studio-ai-bar">
+          <input type="text" id="studio-ai-prompt" class="studio-input" placeholder="Descreva o app para gerar estrutura inicial (ex: jogo da velha, cronômetro, bloco de notas)..." />
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-studio-ai-generate">✨ Gerar Código Base</button>
+        </div>
+
+        <div class="studio-files-toolbar">
+          <span style="font-size:12px;color:var(--muted);">Arquivos do Projeto:</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-add-file-html">+ index.html</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-add-file-css">+ style.css</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-add-file-js">+ app.js</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-add-file-custom">+ Outro Arquivo</button>
+        </div>
+
+        <div class="studio-files-chips" id="studio-files-chips"></div>
+
+        <div class="studio-editor-drawer" id="studio-editor-drawer">
+          <div class="studio-editor-head">
+            <strong id="studio-active-filename">manifest.json</strong>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-file-active">Ativo: Sim</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-collapse-editor" title="Recolher para baixo">▾ Recolher</button>
+              <button type="button" class="btn btn-danger btn-sm" id="btn-delete-active-file" hidden>✕ Excluir Arquivo</button>
+            </div>
+          </div>
+          <textarea id="studio-code-textarea" class="studio-code-textarea" rows="8" spellcheck="false"></textarea>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-preview-code-app">👁️ Testar App Agora</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-save-code-app">✅ Salvar App na Tela Inicial</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-seo-auditor" role="dialog" aria-modal="true" hidden>
+    <div class="modal-box modal-wide">
+      <div class="modal-head">
+        <strong>Auditor Local de SEO + Design 60-30-10 (Atelier Forge)</strong>
+        <button type="button" class="btn btn-secondary btn-sm" id="close-seo-auditor">Fechar</button>
+      </div>
+      <div class="auditor-body">
+        <p style="font-size:13px;color:var(--muted);">Cole o código HTML ou URL de um site para verificar localmente o que está certo, o que falta e gerar um prompt de correção:</p>
+        <textarea id="seo-input-code" rows="5" placeholder="Cole aqui o HTML do site ou digite o endereço (ex: https://luis0s1.github.io/playhub/)..."></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-run-seo-audit">Verificar Agora (100% Local)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-audit-current-page">Analisar Esta Página</button>
+        </div>
+        <div id="seo-audit-results" class="audit-results"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-all-projects" role="dialog" aria-modal="true" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="profile-strip" id="gh-profile-header">
+          <strong>@luis0s1</strong>
+          <span>Carregando perfil GitHub...</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="close-all-projects">Fechar</button>
+      </div>
+      <div class="all-projects-list" id="all-projects-modal-grid"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-tester" role="dialog" aria-modal="true" hidden>
+    <div class="modal-box modal-wide">
+      <div class="modal-head">
+        <strong id="tester-title">Testar Projeto</strong>
+        <div class="tester-controls">
+          <button type="button" class="btn btn-secondary btn-sm" id="tester-mode-mobile">Celular</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="tester-mode-pc">PC</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="tester-rotate">Girar</button>
+          <select id="tester-zoom" class="select-sm" aria-label="Zoom">
+            <option value="0.75">75%</option>
+            <option value="1" selected>100%</option>
+            <option value="1.25">125%</option>
+          </select>
+          <button type="button" class="btn btn-primary btn-sm" id="close-tester">Fechar</button>
+        </div>
+      </div>
+      <div class="tester-viewport">
+        <div class="tester-frame-wrap" id="tester-frame-wrap">
+          <iframe id="tester-iframe" title="Preview ao vivo" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-terms" role="dialog" aria-modal="true" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong>Termos de Uso &amp; Permissões Granulares</strong>
+        <button type="button" class="btn btn-secondary btn-sm" id="close-terms">Fechar</button>
+      </div>
+      <div class="terms-content">
+        <p>Por fábrica, todos os rastreadores e caches locais vêm desativados. Permissões sensíveis (Câmera, Áudio e Localização nos Mapas) são solicitadas somente quando você abre o respectivo app dentro do Virtual OS 3D.</p>
+        <label class="check-row"><input type="checkbox" id="chk-cache-pos" /> Salvar preferências locais, apps criados e mídias (localStorage)</label>
+        <label class="check-row"><input type="checkbox" id="chk-gh-cache" /> Cache local de versões e perfil do GitHub</label>
+        <div class="terms-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-save-terms">Salvar Preferências</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-reject-all-terms">Recusar Tudo &amp; Limpar Dados</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="hidden-image-picker" accept="image/*" hidden />
+  <input type="file" id="hidden-studio-importer" accept=".json,.zip,.html,.css,.js" hidden />
+
+  <div class="consent-toast" id="consent-toast" role="region" aria-label="Aviso de Privacidade">
+    <div class="toast-text">
+      <strong>Privacidade &amp; Cache Local (Desativado por Fábrica)</strong>
+      <span>Arraste para dispensar ou configure suas preferências e termos de uso.</span>
+    </div>
+    <div class="toast-btns">
+      <button type="button" class="btn btn-primary btn-sm" id="toast-accept">Aceitar Todos</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="toast-config">Configurar</button>
+      <button type="button" class="btn btn-danger btn-sm" id="toast-reject">Recusar</button>
+    </div>
+  </div>
+
+  <script src="assets/js/projects-hub.js" defer></script>
+  <script src="assets/js/files-explorer.js" defer></script>
+  <script src="assets/js/virtual-os.js" defer></script>
+  <script src="assets/js/seo-code-auditor.js" defer></script>
+  <script src="assets/js/privacy-terms.js" defer></script>
+</body>
+</html>

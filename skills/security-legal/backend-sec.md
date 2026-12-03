@@ -1,4 +1,4 @@
-[backend-sec.md](https://github.com/user-attachments/files/35558082/backend-sec.md)# SKILL: FULL-STACK ARCHITECTURE, SCALE, AND PRODUCTION SECURITY
+# SKILL: FULL-STACK ARCHITECTURE, SCALE, AND PRODUCTION SECURITY
 
 Load for any backend, database, authentication, upload, API, or deploy work, and for security reviews.
 
@@ -88,4 +88,3 @@ Validate every input on the server with a schema (for example Zod): type, length
 - [ ] Security headers and CSP set
 - [ ] Backups configured and a restore tested
 - [ ] Error pages do not leak stack traces
-
