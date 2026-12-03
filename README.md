@@ -41,16 +41,6 @@ Instead of pasting thousands of lines into a single heavy prompt, the repository
     </tr>
   </thead>
   <tbody>
-    <tr>
-      <td>
-        <a href="https://luis0s1.github.io/atelier-forge/">
-          <img src="https://raw.githubusercontent.com/Luis0s1/atelier-forge/main/assets/logo.svg" alt="Atelier Forge" width="22" height="22" align="absmiddle" />
-          &nbsp;<strong>Atelier Forge</strong>
-        </a>
-      </td>
-      <td>Modular design engineering system, 3D Virtual OS, and local SEO/Design auditor.</td>
-      <td align="center"><a href="https://luis0s1.github.io/atelier-forge/">Open ↗</a></td>
-      <td align="center"><a href="https://github.com/Luis0s1/atelier-forge">Repo</a></td>
     </tr>
     <tr>
       <td>
