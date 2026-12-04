@@ -1,0 +1,28 @@
+{
+  "name": "Atelier Forge — Design Engineering & Virtual OS 3D",
+  "short_name": "Atelier Forge",
+  "description": "Sistema modular de Design Engineering, Virtual OS 3D interativo, Web App Studio e auditoria local de SEO + Design 60-30-10.",
+  "version": "1.0.1",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#09090B",
+  "theme_color": "#09090B",
+  "categories": [
+    "developer",
+    "design",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
